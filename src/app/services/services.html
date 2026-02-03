@@ -1,0 +1,19 @@
+<div class="page-container services-container">
+<h2>Service Announcements</h2>
+
+<input
+  type="text"
+  placeholder="Search..."
+  (input)="onSearch($event.target.value)"
+>
+
+<div *ngIf="loading">Loading records...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<ul>
+  <li *ngFor="let post of filteredPosts$ | async">
+    <strong>{{ post.id }} - {{ post.title | uppercase }}</strong><br>
+    {{ post.body | truncate:100 }}
+  </li>
+</ul>
+</div>

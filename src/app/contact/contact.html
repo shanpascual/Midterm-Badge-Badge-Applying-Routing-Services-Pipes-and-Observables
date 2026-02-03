@@ -1,0 +1,31 @@
+<div class="page-container contact-container">
+
+<h2>Contact Us</h2>
+
+<form>
+  <label>
+    Name:<br>
+    <input [(ngModel)]="form.name" name="name">
+  </label>
+  <br><br>
+
+  <label>
+    Email:<br>
+    <input [(ngModel)]="form.email" name="email">
+  </label>
+  <br><br>
+
+  <label>
+    Message:<br>
+    <textarea [(ngModel)]="form.message" name="message"></textarea>
+  </label>
+  <br><br>
+
+  <button type="button">Submit</button>
+</form>
+
+<h3>Form Preview</h3>
+<p>Name: {{ form.name | uppercase }}</p>
+<p>Email: {{ form.email }}</p>
+<p>Message: {{ form.message | truncate:80 }}</p>
+</div>
